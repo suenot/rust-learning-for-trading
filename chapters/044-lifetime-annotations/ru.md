@@ -29,6 +29,8 @@ fn main() {
 }
 ```
 
+> **Важно:** `f64` реализует `Copy`, поэтому в реальном коде цены передают по значению: `fn best_price(bid: f64, ask: f64) -> f64` обходится без lifetime. Первые примеры берут ссылку на `f64` только чтобы показать синтаксис на простом типе. Lifetime нужны, когда заимствуются данные, которые дорого или невозможно копировать: строки, срезы, стаканы, структуры. Такие примеры идут ниже.
+
 ## Синтаксис аннотаций
 
 ```rust
@@ -91,80 +93,76 @@ fn create_price_report<'a, 'b>(session: &'a str, prices: &'b [f64]) -> &'a str {
 Если структура содержит ссылки, нужно указать их lifetime:
 
 ```rust
-// Структура с ссылкой на данные о цене
+// Заимствуется только `symbol`. f64 реализует Copy, поэтому цена хранится по значению.
 struct PriceSnapshot<'a> {
     symbol: &'a str,
-    price: &'a f64,
+    price: f64,
     timestamp: u64,
 }
 
 fn main() {
     let symbol = String::from("BTC/USDT");
-    let price = 42000.0;
 
     let snapshot = PriceSnapshot {
         symbol: &symbol,
-        price: &price,
+        price: 42000.0,
         timestamp: 1704067200,
     };
 
-    println!("{} @ ${}", snapshot.symbol, snapshot.price);
+    println!("{} @ ${} (ts {})", snapshot.symbol, snapshot.price, snapshot.timestamp);
 }
 ```
 
 ## Практический пример: анализ торговых данных
 
 ```rust
+struct Candle {
+    close: f64,
+    volume: f64,
+}
+
 fn main() {
     let prices = [42000.0, 42500.0, 41800.0, 42200.0, 42100.0];
-    let volumes = [100.0, 150.0, 80.0, 120.0, 90.0];
 
-    // Найдём OHLC данные
+    // f64 реализует Copy: OHLC возвращаем по значению, lifetime не нужен
     let (open, high, low, close) = get_ohlc(&prices);
     println!("Open: {}, High: {}, Low: {}, Close: {}", open, high, low, close);
 
-    // Найдём цену с максимальным объёмом
-    if let Some((price, volume)) = find_highest_volume_price(&prices, &volumes) {
-        println!("Highest volume: {} at price ${}", volume, price);
+    // Срез последних 3 цен заимствует данные из `prices`, ничего не копируется
+    let recent = last_n(&prices, 3);
+    println!("Last 3 prices: {:?}", recent);
+
+    let candles = vec![
+        Candle { close: 42000.0, volume: 100.0 },
+        Candle { close: 42500.0, volume: 150.0 },
+        Candle { close: 41800.0, volume: 80.0 },
+    ];
+
+    // Ссылка на свечу внутри `candles`, действует, пока живет `candles`
+    if let Some(candle) = highest_volume(&candles) {
+        println!("Highest volume: {} at price ${}", candle.volume, candle.close);
     }
 }
 
-fn get_ohlc<'a>(prices: &'a [f64]) -> (&'a f64, &'a f64, &'a f64, &'a f64) {
-    let open = &prices[0];
-    let close = &prices[prices.len() - 1];
-
-    let mut high = &prices[0];
-    let mut low = &prices[0];
-
-    for price in prices {
-        if price > high { high = price; }
-        if price < low { low = price; }
-    }
+fn get_ohlc(prices: &[f64]) -> (f64, f64, f64, f64) {
+    let open = prices[0];
+    let close = prices[prices.len() - 1];
+    let high = prices.iter().copied().fold(f64::MIN, f64::max);
+    let low = prices.iter().copied().fold(f64::MAX, f64::min);
 
     (open, high, low, close)
 }
 
-fn find_highest_volume_price<'a>(
-    prices: &'a [f64],
-    volumes: &'a [f64]
-) -> Option<(&'a f64, &'a f64)> {
-    if prices.is_empty() || volumes.is_empty() {
-        return None;
-    }
+fn last_n<'a>(prices: &'a [f64], n: usize) -> &'a [f64] {
+    &prices[prices.len().saturating_sub(n)..]
+}
 
-    let mut max_idx = 0;
-    let mut max_vol = volumes[0];
-
-    for (idx, &vol) in volumes.iter().enumerate() {
-        if vol > max_vol {
-            max_vol = vol;
-            max_idx = idx;
-        }
-    }
-
-    Some((&prices[max_idx], &volumes[max_idx]))
+fn highest_volume<'a>(candles: &'a [Candle]) -> Option<&'a Candle> {
+    candles.iter().max_by(|a, b| a.volume.total_cmp(&b.volume))
 }
 ```
+
+`get_ohlc` возвращает обычные значения `f64`, поэтому lifetime ему не нужны. `last_n` и `highest_volume` возвращают ссылки на данные вызывающего кода, и `'a` говорит, что эти ссылки живут столько же, сколько сами данные. В обеих функциях компилятор вывел бы `'a` сам (одна входная ссылка, см. правила elision ниже), здесь он написан явно для наглядности.
 
 ## Elision rules — когда lifetimes можно опустить
 
@@ -336,22 +334,32 @@ fn main() {
 ### Упражнение 1: Найди минимальную и максимальную цену
 
 ```rust
+struct Order {
+    id: u64,
+    price: f64,
+}
+
 fn main() {
-    let prices = [42000.0, 42500.0, 41800.0, 42200.0];
+    let orders = vec![
+        Order { id: 1, price: 42000.0 },
+        Order { id: 2, price: 42500.0 },
+        Order { id: 3, price: 41800.0 },
+        Order { id: 4, price: 42200.0 },
+    ];
 
     // Реализуй функцию
-    let (min, max) = find_min_max(&prices);
-    println!("Min: {}, Max: {}", min, max);
+    let (cheapest, priciest) = find_min_max(&orders);
+    println!("Min: #{} at {}, Max: #{} at {}", cheapest.id, cheapest.price, priciest.id, priciest.price);
 }
 
 // TODO: Добавь lifetime аннотации
-fn find_min_max(prices: &[f64]) -> (&f64, &f64) {
-    let mut min = &prices[0];
-    let mut max = &prices[0];
+fn find_min_max(orders: &[Order]) -> (&Order, &Order) {
+    let mut min = &orders[0];
+    let mut max = &orders[0];
 
-    for price in prices {
-        if price < min { min = price; }
-        if price > max { max = price; }
+    for order in orders {
+        if order.price < min.price { min = order; }
+        if order.price > max.price { max = order; }
     }
 
     (min, max)
@@ -364,8 +372,8 @@ fn find_min_max(prices: &[f64]) -> (&f64, &f64) {
 // TODO: Добавь lifetime параметр
 struct Trade {
     symbol: &str,
-    entry_price: &f64,
-    exit_price: &f64,
+    entry_price: f64,
+    exit_price: f64,
 }
 
 impl Trade {
@@ -386,8 +394,8 @@ fn main() {
 
     let trade = Trade {
         symbol: &sym,
-        entry_price: &entry,
-        exit_price: &exit,
+        entry_price: entry,
+        exit_price: exit,
     };
 
     println!("{}: PnL = ${}", trade.get_symbol(), trade.pnl());
@@ -440,7 +448,7 @@ fn main() {
 
 2. **Создай структуру** `TradingSession<'a>` с полями `name: &'a str`, `orders: Vec<&'a Order>`. Добавь методы для работы с сессией
 
-3. **Реализуй функцию** `merge_price_data<'a>(prices1: &'a [f64], prices2: &'a [f64]) -> Vec<&'a f64>` — объединяет две коллекции ссылок на цены
+3. **Реализуй функцию** `merge_order_lists<'a>(orders1: &'a [Order], orders2: &'a [Order]) -> Vec<&'a Order>` — объединяет два списка ордеров в один, отсортированный по цене, не копируя сами ордера
 
 4. **Сложное задание:** создай парсер торгового лога, который возвращает ссылки на найденные символы и цены, не копируя данные
 
