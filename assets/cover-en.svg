@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Rust for Algorithmic Trading: 365 chapters from cargo new to production">
+<title>Rust for Algorithmic Trading: 365 chapters from cargo new to production</title>
+<style>
+.c{transform-box:fill-box;transform-origin:50% 50%}
+.cover{transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(0)}
+.caret{opacity:0}
+.mt{opacity:0} .mt.last{opacity:1}
+.bar{transform-box:fill-box;transform-origin:0 50%}
+.sma{stroke-dasharray:1;stroke-dashoffset:0}
+.ring{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.tg{transform-box:fill-box}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.r0{animation-delay:.05s} .r1{animation-delay:.17s} .r2{animation-delay:.29s} .r3{animation-delay:.45s}
+@media (prefers-reduced-motion:no-preference){
+#dyn{animation:dyn 12s linear infinite}
+.c{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.mt{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear}
+.cover{animation:cover 12s step-end infinite}
+.caret{animation:caret 12s step-end infinite}
+.bar{animation:bar 12s linear infinite}
+.sma{animation:sma 12s ease-in-out infinite}
+.ring{animation:ring 12s ease-out infinite}
+.dot{animation:dot 12s linear infinite}
+.buy{animation:buy 12s ease-out infinite}
+.sell{animation:sell 12s ease-out infinite}
+}
+@media (prefers-reduced-motion:reduce){ .rise{animation:none} .cover{transform:scaleX(0)} .caret{opacity:0} }
+@keyframes cover{1.00%{transform:scaleX(1.0000)}1.30%{transform:scaleX(0.9565)}1.61%{transform:scaleX(0.9130)}1.91%{transform:scaleX(0.8696)}2.22%{transform:scaleX(0.8261)}2.52%{transform:scaleX(0.7826)}2.83%{transform:scaleX(0.7391)}3.13%{transform:scaleX(0.6957)}3.43%{transform:scaleX(0.6522)}3.74%{transform:scaleX(0.6087)}4.04%{transform:scaleX(0.5652)}4.35%{transform:scaleX(0.5217)}4.65%{transform:scaleX(0.4783)}4.96%{transform:scaleX(0.4348)}5.26%{transform:scaleX(0.3913)}5.57%{transform:scaleX(0.3478)}5.87%{transform:scaleX(0.3043)}6.17%{transform:scaleX(0.2609)}6.48%{transform:scaleX(0.2174)}6.78%{transform:scaleX(0.1739)}7.09%{transform:scaleX(0.1304)}7.39%{transform:scaleX(0.0870)}7.70%{transform:scaleX(0.0435)}8.00%{transform:scaleX(0.0000)}100.00%{transform:scaleX(0)}}
+@keyframes caret{0.00%{transform:translateX(0);opacity:1}1.00%{transform:translateX(0.0px);opacity:1}1.30%{transform:translateX(13.2px);opacity:1}1.61%{transform:translateX(26.4px);opacity:1}1.91%{transform:translateX(39.7px);opacity:1}2.22%{transform:translateX(52.9px);opacity:1}2.52%{transform:translateX(66.1px);opacity:1}2.83%{transform:translateX(79.3px);opacity:1}3.13%{transform:translateX(92.5px);opacity:1}3.43%{transform:translateX(105.7px);opacity:1}3.74%{transform:translateX(119.0px);opacity:1}4.04%{transform:translateX(132.2px);opacity:1}4.35%{transform:translateX(145.4px);opacity:1}4.65%{transform:translateX(158.6px);opacity:1}4.96%{transform:translateX(171.8px);opacity:1}5.26%{transform:translateX(185.0px);opacity:1}5.57%{transform:translateX(198.3px);opacity:1}5.87%{transform:translateX(211.5px);opacity:1}6.17%{transform:translateX(224.7px);opacity:1}6.48%{transform:translateX(237.9px);opacity:1}6.78%{transform:translateX(251.1px);opacity:1}7.09%{transform:translateX(264.3px);opacity:1}7.39%{transform:translateX(277.6px);opacity:1}7.70%{transform:translateX(290.8px);opacity:1}8.00%{transform:translateX(304.0px);opacity:1}11.00%{transform:translateX(304px);opacity:0}15.20%{transform:translateX(304px);opacity:1}19.40%{transform:translateX(304px);opacity:0}23.60%{transform:translateX(304px);opacity:1}27.80%{transform:translateX(304px);opacity:0}32.00%{transform:translateX(304px);opacity:1}36.20%{transform:translateX(304px);opacity:0}40.40%{transform:translateX(304px);opacity:1}44.60%{transform:translateX(304px);opacity:0}48.80%{transform:translateX(304px);opacity:1}53.00%{transform:translateX(304px);opacity:0}57.20%{transform:translateX(304px);opacity:1}61.40%{transform:translateX(304px);opacity:0}65.60%{transform:translateX(304px);opacity:1}69.80%{transform:translateX(304px);opacity:0}74.00%{transform:translateX(304px);opacity:1}78.20%{transform:translateX(304px);opacity:0}82.40%{transform:translateX(304px);opacity:1}86.60%{transform:translateX(304px);opacity:0}90.80%{transform:translateX(304px);opacity:1}100.00%{transform:translateX(304px);opacity:0}}
+@keyframes m0{0.00%{opacity:0;transform:translateY(6px)}5.70%{opacity:0;transform:translateY(6px)}6.50%{opacity:1;transform:translateY(0)}12.90%{opacity:1;transform:translateY(0)}13.30%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m0{animation-name:m0}
+@keyframes m1{0.00%{opacity:0;transform:translateY(6px)}13.00%{opacity:0;transform:translateY(6px)}13.80%{opacity:1;transform:translateY(0)}19.50%{opacity:1;transform:translateY(0)}19.90%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m1{animation-name:m1}
+@keyframes m2{0.00%{opacity:0;transform:translateY(6px)}19.60%{opacity:0;transform:translateY(6px)}20.40%{opacity:1;transform:translateY(0)}26.81%{opacity:1;transform:translateY(0)}27.21%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m2{animation-name:m2}
+@keyframes m3{0.00%{opacity:0;transform:translateY(6px)}26.91%{opacity:0;transform:translateY(6px)}27.71%{opacity:1;transform:translateY(0)}33.87%{opacity:1;transform:translateY(0)}34.27%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m3{animation-name:m3}
+@keyframes m4{0.00%{opacity:0;transform:translateY(6px)}33.97%{opacity:0;transform:translateY(6px)}34.77%{opacity:1;transform:translateY(0)}41.18%{opacity:1;transform:translateY(0)}41.58%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m4{animation-name:m4}
+@keyframes m5{0.00%{opacity:0;transform:translateY(6px)}41.28%{opacity:0;transform:translateY(6px)}42.08%{opacity:1;transform:translateY(0)}48.25%{opacity:1;transform:translateY(0)}48.65%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m5{animation-name:m5}
+@keyframes m6{0.00%{opacity:0;transform:translateY(6px)}48.35%{opacity:0;transform:translateY(6px)}49.15%{opacity:1;transform:translateY(0)}55.55%{opacity:1;transform:translateY(0)}55.95%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m6{animation-name:m6}
+@keyframes m7{0.00%{opacity:0;transform:translateY(6px)}55.65%{opacity:0;transform:translateY(6px)}56.45%{opacity:1;transform:translateY(0)}62.85%{opacity:1;transform:translateY(0)}63.25%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m7{animation-name:m7}
+@keyframes m8{0.00%{opacity:0;transform:translateY(6px)}62.95%{opacity:0;transform:translateY(6px)}63.75%{opacity:1;transform:translateY(0)}70.16%{opacity:1;transform:translateY(0)}70.56%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m8{animation-name:m8}
+@keyframes m9{0.00%{opacity:0;transform:translateY(6px)}70.26%{opacity:0;transform:translateY(6px)}71.06%{opacity:1;transform:translateY(0)}77.23%{opacity:1;transform:translateY(0)}77.63%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m9{animation-name:m9}
+@keyframes m10{0.00%{opacity:0;transform:translateY(6px)}77.33%{opacity:0;transform:translateY(6px)}78.13%{opacity:1;transform:translateY(0)}84.30%{opacity:1;transform:translateY(0)}84.70%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m10{animation-name:m10}
+@keyframes m11{0.00%{opacity:0;transform:translateY(6px)}84.40%{opacity:0;transform:translateY(6px)}85.20%{opacity:1;transform:translateY(0)}92.10%{opacity:1;transform:translateY(0)}92.50%{opacity:0;transform:translateY(-4px)}100.00%{opacity:0}}
+.m11{animation-name:m11}
+@keyframes bar{0.00%{transform:scaleX(0)}6.00%{transform:scaleX(0)}92.00%{transform:scaleX(1)}100.00%{transform:scaleX(1)}}
+@keyframes c0{0.00%{opacity:0;transform:scaleY(0)}8.00%{opacity:0;transform:scaleY(0)}10.40%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c0{animation-name:c0}
+@keyframes c1{0.00%{opacity:0;transform:scaleY(0)}8.80%{opacity:0;transform:scaleY(0)}11.20%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c1{animation-name:c1}
+@keyframes c2{0.00%{opacity:0;transform:scaleY(0)}9.60%{opacity:0;transform:scaleY(0)}12.00%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c2{animation-name:c2}
+@keyframes c3{0.00%{opacity:0;transform:scaleY(0)}10.40%{opacity:0;transform:scaleY(0)}12.80%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c3{animation-name:c3}
+@keyframes c4{0.00%{opacity:0;transform:scaleY(0)}11.20%{opacity:0;transform:scaleY(0)}13.60%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c4{animation-name:c4}
+@keyframes c5{0.00%{opacity:0;transform:scaleY(0)}12.00%{opacity:0;transform:scaleY(0)}14.40%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c5{animation-name:c5}
+@keyframes c6{0.00%{opacity:0;transform:scaleY(0)}12.80%{opacity:0;transform:scaleY(0)}15.20%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c6{animation-name:c6}
+@keyframes c7{0.00%{opacity:0;transform:scaleY(0)}13.60%{opacity:0;transform:scaleY(0)}16.00%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c7{animation-name:c7}
+@keyframes c8{0.00%{opacity:0;transform:scaleY(0)}14.40%{opacity:0;transform:scaleY(0)}16.80%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c8{animation-name:c8}
+@keyframes c9{0.00%{opacity:0;transform:scaleY(0)}15.20%{opacity:0;transform:scaleY(0)}17.60%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c9{animation-name:c9}
+@keyframes c10{0.00%{opacity:0;transform:scaleY(0)}16.00%{opacity:0;transform:scaleY(0)}18.40%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c10{animation-name:c10}
+@keyframes c11{0.00%{opacity:0;transform:scaleY(0)}16.80%{opacity:0;transform:scaleY(0)}19.20%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c11{animation-name:c11}
+@keyframes c12{0.00%{opacity:0;transform:scaleY(0)}17.60%{opacity:0;transform:scaleY(0)}20.00%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c12{animation-name:c12}
+@keyframes c13{0.00%{opacity:0;transform:scaleY(0)}18.40%{opacity:0;transform:scaleY(0)}20.80%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c13{animation-name:c13}
+@keyframes c14{0.00%{opacity:0;transform:scaleY(0)}19.20%{opacity:0;transform:scaleY(0)}21.60%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c14{animation-name:c14}
+@keyframes c15{0.00%{opacity:0;transform:scaleY(0)}20.00%{opacity:0;transform:scaleY(0)}22.40%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c15{animation-name:c15}
+@keyframes c16{0.00%{opacity:0;transform:scaleY(0)}20.80%{opacity:0;transform:scaleY(0)}23.20%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c16{animation-name:c16}
+@keyframes c17{0.00%{opacity:0;transform:scaleY(0)}21.60%{opacity:0;transform:scaleY(0)}24.00%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c17{animation-name:c17}
+@keyframes c18{0.00%{opacity:0;transform:scaleY(0)}22.40%{opacity:0;transform:scaleY(0)}24.80%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c18{animation-name:c18}
+@keyframes c19{0.00%{opacity:0;transform:scaleY(0)}23.20%{opacity:0;transform:scaleY(0)}25.60%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c19{animation-name:c19}
+@keyframes c20{0.00%{opacity:0;transform:scaleY(0)}24.00%{opacity:0;transform:scaleY(0)}26.40%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c20{animation-name:c20}
+@keyframes c21{0.00%{opacity:0;transform:scaleY(0)}24.80%{opacity:0;transform:scaleY(0)}27.20%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c21{animation-name:c21}
+@keyframes c22{0.00%{opacity:0;transform:scaleY(0)}25.60%{opacity:0;transform:scaleY(0)}28.00%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c22{animation-name:c22}
+@keyframes c23{0.00%{opacity:0;transform:scaleY(0)}26.40%{opacity:0;transform:scaleY(0)}28.80%{opacity:1;transform:scaleY(1)}100.00%{opacity:1;transform:scaleY(1)}}
+.c23{animation-name:c23}
+@keyframes sma{0.00%{stroke-dashoffset:1}30.00%{stroke-dashoffset:1}43.00%{stroke-dashoffset:0}100.00%{stroke-dashoffset:0}}
+@keyframes ring{0.00%{opacity:0;transform:scale(1)}43.00%{opacity:0;transform:scale(1)}43.01%{opacity:.9;transform:scale(1)}49.00%{opacity:0;transform:scale(3)}50.01%{opacity:.9;transform:scale(1)}56.00%{opacity:0;transform:scale(3)}57.01%{opacity:.9;transform:scale(1)}63.00%{opacity:0;transform:scale(3)}64.01%{opacity:.9;transform:scale(1)}70.00%{opacity:0;transform:scale(3)}71.01%{opacity:.9;transform:scale(1)}77.00%{opacity:0;transform:scale(3)}78.01%{opacity:.9;transform:scale(1)}84.00%{opacity:0;transform:scale(3)}85.01%{opacity:.9;transform:scale(1)}91.00%{opacity:0;transform:scale(3)}100.00%{opacity:0}}
+@keyframes dot{0.00%{opacity:0}42.00%{opacity:0}44.00%{opacity:1}100.00%{opacity:1}}
+@keyframes buy{0.00%{opacity:0;transform:translateY(8px)}36.00%{opacity:0;transform:translateY(8px)}39.00%{opacity:1;transform:translateY(0)}100.00%{opacity:1;transform:translateY(0)}}
+@keyframes sell{0.00%{opacity:0;transform:translateY(-8px)}44.00%{opacity:0;transform:translateY(-8px)}47.00%{opacity:1;transform:translateY(0)}100.00%{opacity:1;transform:translateY(0)}}
+@keyframes dyn{0.00%{opacity:1}92.00%{opacity:1}97.00%{opacity:0}99.90%{opacity:0}100.00%{opacity:1}}
+@keyframes rise{0.00%{opacity:0;transform:translateY(14px)}100.00%{opacity:1;transform:translateY(0)}}</style>
+<rect width="1280" height="640" fill="#0d1117"/>
+<rect x="700" y="56" width="524" height="528" rx="18" fill="#11161d" stroke="#1f2833"/>
+<line x1="724" x2="1204" y1="130.0" y2="130.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="724" x2="1204" y1="212.0" y2="212.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="724" x2="1204" y1="294.0" y2="294.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="724" x2="1204" y1="376.0" y2="376.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="724" x2="1204" y1="458.0" y2="458.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="724" x2="1204" y1="540.0" y2="540.0" stroke="#1f2833" stroke-width="1" opacity=".7"/>
+<line x1="732.0" x2="732.0" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="809.3" x2="809.3" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="886.7" x2="886.7" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="964.0" x2="964.0" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="1041.3" x2="1041.3" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="1118.7" x2="1118.7" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<line x1="1196.0" x2="1196.0" y1="122" y2="548" stroke="#1f2833" stroke-width="1" opacity=".45"/>
+<text x="728" y="96" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="14" fill="#7d8896" letter-spacing="1">BTC/USDT · 1D</text>
+<line x1="1112" x2="1134" y1="91" y2="91" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1196" y="96" text-anchor="end" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="14" fill="#7d8896" letter-spacing="1">SMA 5</text>
+<rect x="64" y="62" width="44" height="4" rx="2" fill="#E8501F"/>
+<text x="64" y="100" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="16" font-weight="700" letter-spacing="4" fill="#E8501F">RUST × ALGOTRADING</text>
+<text class="rise r0" x="62" y="190" font-family='"Inter","SF Pro Display","Helvetica Neue","Segoe UI",Arial,sans-serif' font-size="78" font-weight="800" letter-spacing="-2" fill="#EFE9DB">Rust for</text>
+<text class="rise r1" x="62" y="270" font-family='"Inter","SF Pro Display","Helvetica Neue","Segoe UI",Arial,sans-serif' font-size="78" font-weight="800" letter-spacing="-2" fill="#EFE9DB">Algorithmic</text>
+<text class="rise r2" x="62" y="350" font-family='"Inter","SF Pro Display","Helvetica Neue","Segoe UI",Arial,sans-serif' font-size="78" font-weight="800" letter-spacing="-2" fill="#EFE9DB">Trading</text>
+<text class="rise r3" x="64" y="406" font-family='"Inter","SF Pro Display","Helvetica Neue","Segoe UI",Arial,sans-serif' font-size="25" fill="#aab4bf">One chapter a day. 365 days.</text>
+<text class="rise r3" x="64" y="440" font-family='"Inter","SF Pro Display","Helvetica Neue","Segoe UI",Arial,sans-serif' font-size="25" fill="#aab4bf">From <tspan font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="23" fill="#E8501F">cargo new</tspan> to production.</text>
+<rect x="64" y="464" width="572" height="120" rx="14" fill="#11161d" stroke="#1f2833"/>
+<rect x="84" y="570" width="532" height="3" rx="1.5" fill="#1f2833"/>
+<g id="dyn"><text x="84" y="500" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="22" fill="#EFE9DB" textLength="304" lengthAdjust="spacingAndGlyphs"><tspan fill="#E8501F">$</tspan> cargo new trading-bot</text>
+<rect class="cover" x="84" y="480" width="304" height="28" fill="#11161d"/>
+<rect class="caret" x="84" y="481" width="10" height="24" fill="#E8501F"/>
+<g class="mt m0"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 031</tspan> · First Steps</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Position Size Calculator</text></g>
+<g class="mt m1"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 059</tspan> · Ownership</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Trading Position Manager</text></g>
+<g class="mt m2"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 090</tspan> · Data Structures</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Order Book</text></g>
+<g class="mt m3"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 120</tspan> · Error Handling</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Resilient Exchange API Client</text></g>
+<g class="mt m4"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 151</tspan> · Working with Data</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Historical Data Loader</text></g>
+<g class="mt m5"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 181</tspan> · Concurrency</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Multi-Exchange Data Collector</text></g>
+<g class="mt m6"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 212</tspan> · Async and Networking</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Real-Time Price Monitor</text></g>
+<g class="mt m7"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 243</tspan> · Databases</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Trading History Storage</text></g>
+<g class="mt m8"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 274</tspan> · Trading Algorithms</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Indicators Library</text></g>
+<g class="mt m9"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 304</tspan> · Backtesting</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: Backtesting Engine</text></g>
+<g class="mt m10"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 334</tspan> · Optimization</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: High-Performance Matcher</text></g>
+<g class="mt m11 last"><text x="84" y="533" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="20" font-weight="700" fill="#EFE9DB"><tspan fill="#E8501F">DAY 365</tspan> · Production</text><text x="84" y="558" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="17" fill="#7d8896">project: The Whole System</text></g>
+<rect class="bar" x="84" y="570" width="532" height="3" rx="1.5" fill="#E8501F"/>
+<g><g class="c c0"><line x1="741.7" x2="741.7" y1="490.0" y2="520.7" stroke="#EFE9DB" stroke-width="1.6"/><rect x="737.2" y="502.0" width="9" height="8.2" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c1"><line x1="761.0" x2="761.0" y1="484.0" y2="518.1" stroke="#E8501F" stroke-width="1.6"/><rect x="756.5" y="502.0" width="9" height="4.0" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c2"><line x1="780.3" x2="780.3" y1="490.3" y2="517.9" stroke="#E8501F" stroke-width="1.6"/><rect x="775.8" y="506.0" width="9" height="2.5" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c3"><line x1="799.7" x2="799.7" y1="466.9" y2="517.0" stroke="#EFE9DB" stroke-width="1.6"/><rect x="795.2" y="477.1" width="9" height="30.1" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c4"><line x1="819.0" x2="819.0" y1="405.2" y2="483.2" stroke="#EFE9DB" stroke-width="1.6"/><rect x="814.5" y="421.0" width="9" height="56.1" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c5"><line x1="838.3" x2="838.3" y1="404.9" y2="456.7" stroke="#E8501F" stroke-width="1.6"/><rect x="833.8" y="421.0" width="9" height="21.1" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c6"><line x1="857.7" x2="857.7" y1="374.1" y2="447.7" stroke="#EFE9DB" stroke-width="1.6"/><rect x="853.2" y="387.2" width="9" height="54.8" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c7"><line x1="877.0" x2="877.0" y1="324.6" y2="404.4" stroke="#EFE9DB" stroke-width="1.6"/><rect x="872.5" y="333.1" width="9" height="54.2" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c8"><line x1="896.3" x2="896.3" y1="320.2" y2="351.9" stroke="#E8501F" stroke-width="1.6"/><rect x="891.8" y="333.1" width="9" height="8.8" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c9"><line x1="915.7" x2="915.7" y1="337.4" y2="359.7" stroke="#E8501F" stroke-width="1.6"/><rect x="911.2" y="341.9" width="9" height="2.5" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c10"><line x1="935.0" x2="935.0" y1="336.7" y2="354.2" stroke="#E8501F" stroke-width="1.6"/><rect x="930.5" y="343.0" width="9" height="2.5" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c11"><line x1="954.3" x2="954.3" y1="296.1" y2="350.5" stroke="#EFE9DB" stroke-width="1.6"/><rect x="949.8" y="306.1" width="9" height="37.2" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c12"><line x1="973.7" x2="973.7" y1="251.1" y2="311.7" stroke="#EFE9DB" stroke-width="1.6"/><rect x="969.2" y="257.6" width="9" height="48.5" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c13"><line x1="993.0" x2="993.0" y1="211.1" y2="273.4" stroke="#EFE9DB" stroke-width="1.6"/><rect x="988.5" y="219.1" width="9" height="38.5" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c14"><line x1="1012.3" x2="1012.3" y1="211.6" y2="259.6" stroke="#E8501F" stroke-width="1.6"/><rect x="1007.8" y="219.1" width="9" height="28.0" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c15"><line x1="1031.7" x2="1031.7" y1="234.3" y2="292.9" stroke="#E8501F" stroke-width="1.6"/><rect x="1027.2" y="247.1" width="9" height="29.1" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c16"><line x1="1051.0" x2="1051.0" y1="255.2" y2="285.0" stroke="#EFE9DB" stroke-width="1.6"/><rect x="1046.5" y="268.6" width="9" height="7.6" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c17"><line x1="1070.3" x2="1070.3" y1="231.7" y2="280.1" stroke="#EFE9DB" stroke-width="1.6"/><rect x="1065.8" y="236.0" width="9" height="32.6" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c18"><line x1="1089.7" x2="1089.7" y1="207.2" y2="254.0" stroke="#EFE9DB" stroke-width="1.6"/><rect x="1085.2" y="215.2" width="9" height="20.7" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c19"><line x1="1109.0" x2="1109.0" y1="204.1" y2="238.9" stroke="#E8501F" stroke-width="1.6"/><rect x="1104.5" y="215.2" width="9" height="10.2" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c20"><line x1="1128.3" x2="1128.3" y1="212.8" y2="265.6" stroke="#E8501F" stroke-width="1.6"/><rect x="1123.8" y="225.4" width="9" height="29.3" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c21"><line x1="1147.7" x2="1147.7" y1="224.0" y2="264.6" stroke="#EFE9DB" stroke-width="1.6"/><rect x="1143.2" y="235.8" width="9" height="18.9" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g><g class="c c22"><line x1="1167.0" x2="1167.0" y1="221.1" y2="258.2" stroke="#E8501F" stroke-width="1.6"/><rect x="1162.5" y="235.8" width="9" height="16.5" rx="1.2" fill="#E8501F" stroke="#E8501F" stroke-width="1.6"/></g><g class="c c23"><line x1="1186.3" x2="1186.3" y1="196.0" y2="266.9" stroke="#EFE9DB" stroke-width="1.6"/><rect x="1181.8" y="203.8" width="9" height="48.5" rx="1.2" fill="none" stroke="#EFE9DB" stroke-width="1.6"/></g></g>
+<path class="sma" d="M819.0,482.7 L838.3,470.7 L857.7,446.9 L877.0,412.1 L896.3,385.1 L915.7,369.4 L935.0,349.7 L954.3,333.4 L973.7,318.4 L993.0,293.8 L1012.3,274.6 L1031.7,261.2 L1051.0,253.7 L1070.3,249.4 L1089.7,248.6 L1109.0,244.3 L1128.3,240.0 L1147.7,233.4 L1167.0,236.7 L1186.3,234.4" pathLength="1" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="ring" cx="1186.3" cy="234.4" r="5" fill="none" stroke="#F5A524" stroke-width="2"/>
+<circle class="dot" cx="1186.3" cy="234.4" r="4.5" fill="#F5A524"/>
+<g class="tg buy"><path d="M813.0,489.2 L819.0,481.2 L825.0,489.2Z" fill="#EFE9DB"/><rect x="793.0" y="497.2" width="52" height="22" rx="11" fill="#EFE9DB"/><text x="819.0" y="512.2" text-anchor="middle" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="12" font-weight="800" letter-spacing="1" fill="#0d1117">BUY</text></g>
+<g class="tg sell"><path d="M1180.3,190.0 L1186.3,198.0 L1192.3,190.0Z" fill="#E8501F"/><rect x="1160.3" y="160.0" width="52" height="22" rx="11" fill="#E8501F"/><text x="1186.3" y="175.0" text-anchor="middle" font-family='ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace' font-size="12" font-weight="800" letter-spacing="1" fill="#fff">SELL</text></g></g>
+</svg>
